@@ -31,10 +31,10 @@ const MIN_AGE = 300; // slots since CreateEvent before a main entry
 const MAX_AGE = 4200; // past this a coin is a survivor, not a sprint candidate
 const MIN_RQ_SOL = 2.5; // real SOL reserve floor (liquidity + order-cap headroom)
 const MAX_RQ_SOL = 85; // near-completion curves behaved badly; stay clear
-const MIN_BUY_VOL = 0.9; // SOL of buys inside the window
-const MIN_NET = 0.55; // SOL net inflow inside the window
-const MIN_RATIO = 4; // buy volume / sell volume inside the window
-const MIN_BUYERS = 10; // distinct buying wallets inside the window
+const MIN_BUY_VOL = 1.5; // SOL of buys inside the window
+const MIN_NET = 1.0; // SOL net inflow inside the window
+const MIN_RATIO = 6; // buy volume / sell volume inside the window
+const MIN_BUYERS = 14; // distinct buying wallets inside the window
 const MIN_BUYS = 12; // buy trades inside the window
 const MAX_BUYER_SHARE = 0.38; // largest single buyer's share of buy volume
 const MIN_NEAR_HIGH = 0.9; // price now / window high
@@ -43,12 +43,12 @@ const STAKE_SOL = 0.12; // main stake, still capped by 1% of real reserve
 const MIN_MAIN_BUY = 0.025;
 const PROBE_SOL = 0.014; // guardrail-pace stake (round trip must clear 0.01)
 const BUY_SLIPPAGE_BPS = 1200;
-const MAX_POSITIONS = 5;
-const STOP_LOSS = 0.82; // exit when liquidation value <= cost * this
-const TAKE_PROFIT = 2.3; // exit when liquidation value >= cost * this
-const TRAIL_ARM = 1.35; // trailing stop arms after value reached cost * this
-const TRAIL_DROP = 0.8; // ...and exits when value falls to peak * this
-const MAX_HOLD = 6500; // slots, time stop
+const MAX_POSITIONS = 4;
+const STOP_LOSS = 0.85; // exit when liquidation value <= cost * this
+const TAKE_PROFIT = 1.8; // exit when liquidation value >= cost * this
+const TRAIL_ARM = 1.25; // trailing stop arms after value reached cost * this
+const TRAIL_DROP = 0.85; // ...and exits when value falls to peak * this
+const MAX_HOLD = 4000; // slots, time stop
 const STALL_SLOTS = 1300; // no trades for this long and not in profit: leave
 const COOLDOWN = 2500; // slots before the same coin may be re-entered
 const MAX_ENTRIES_PER_COIN = 2;
