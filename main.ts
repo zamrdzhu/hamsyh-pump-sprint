@@ -44,12 +44,12 @@ const MIN_MAIN_BUY = 0.025;
 const PROBE_SOL = 0.014; // guardrail-pace stake (round trip must clear 0.01)
 const BUY_SLIPPAGE_BPS = 1200;
 const MAX_POSITIONS = 4;
-const STOP_LOSS = 0.78; // exit when liquidation value <= cost * this
-const TAKE_PROFIT = 2.6; // exit when liquidation value >= cost * this
-const TRAIL_ARM = 1.45; // trailing stop arms after value reached cost * this
-const TRAIL_DROP = 0.78; // ...and exits when value falls to peak * this
-const MAX_HOLD = 8000; // slots, time stop
-const STALL_SLOTS = 1300; // no trades for this long and not in profit: leave
+const STOP_LOSS = 0.9; // exit when liquidation value <= cost * this
+const TAKE_PROFIT = 1.45; // exit when liquidation value >= cost * this
+const TRAIL_ARM = 1.15; // trailing stop arms after value reached cost * this
+const TRAIL_DROP = 0.9; // ...and exits when value falls to peak * this
+const MAX_HOLD = 2500; // slots, time stop
+const STALL_SLOTS = 700; // no trades for this long and not in profit: leave
 const COOLDOWN = 2500; // slots before the same coin may be re-entered
 const MAX_ENTRIES_PER_COIN = 2;
 // Guardrail pace: aim to have round-tripped TARGET_COINS distinct coins by
