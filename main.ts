@@ -27,28 +27,28 @@ const LAMPORTS = 1_000_000_000;
 
 // ---- tunables -------------------------------------------------------------
 const WINDOW = 250; // trailing slots of tape the entry signal reads
-const MIN_AGE = 300; // slots since CreateEvent before a main entry
-const MAX_AGE = 4200; // past this a coin is a survivor, not a sprint candidate
-const MIN_RQ_SOL = 2.5; // real SOL reserve floor (liquidity + order-cap headroom)
-const MAX_RQ_SOL = 85; // near-completion curves behaved badly; stay clear
-const MIN_BUY_VOL = 1.5; // SOL of buys inside the window
-const MIN_NET = 1.0; // SOL net inflow inside the window
-const MIN_RATIO = 6; // buy volume / sell volume inside the window
+const MIN_AGE = 250; // slots since CreateEvent before a main entry
+const MAX_AGE = 1400; // momentum pocket: young coins still in their first run
+const MIN_RQ_SOL = 18; // real SOL reserve floor: deep enough to exit into
+const MAX_RQ_SOL = 95; // stay clear of the completion zone itself
+const MIN_BUY_VOL = 3; // SOL of buys inside the window
+const MIN_NET = 2.2; // SOL net inflow inside the window
+const MIN_RATIO = 1.8; // buy volume / sell volume inside the window
 const MIN_BUYERS = 14; // distinct buying wallets inside the window
-const MIN_BUYS = 12; // buy trades inside the window
-const MAX_BUYER_SHARE = 0.38; // largest single buyer's share of buy volume
-const MIN_NEAR_HIGH = 0.9; // price now / window high
-const MAX_RUNUP = 1.6; // price now / price at window start, cap (already ran)
-const STAKE_SOL = 0.06; // main stake, still capped by 1% of real reserve
-const MIN_MAIN_BUY = 0.02;
+const MIN_BUYS = 16; // buy trades inside the window
+const MAX_BUYER_SHARE = 0.42; // largest single buyer's share of buy volume
+const MIN_NEAR_HIGH = 0.88; // price now / window high
+const MIN_RUNUP = 1.35; // price now / window start: buy strength, not weakness
+const STAKE_SOL = 0.12; // main stake, still capped by 1% of real reserve
+const MIN_MAIN_BUY = 0.03;
 const PROBE_SOL = 0.014; // guardrail-pace stake (round trip must clear 0.01)
-const BUY_SLIPPAGE_BPS = 1200;
-const MAX_POSITIONS = 6;
-const STOP_LOSS = 0.9; // exit when liquidation value <= cost * this
-const TAKE_PROFIT = 1.45; // exit when liquidation value >= cost * this
-const TRAIL_ARM = 1.15; // trailing stop arms after value reached cost * this
-const TRAIL_DROP = 0.9; // ...and exits when value falls to peak * this
-const MAX_HOLD = 2500; // slots, time stop
+const BUY_SLIPPAGE_BPS = 1500;
+const MAX_POSITIONS = 5;
+const STOP_LOSS = 0.88; // exit when liquidation value <= cost * this
+const TAKE_PROFIT = 1.65; // exit when liquidation value >= cost * this
+const TRAIL_ARM = 1.2; // trailing stop arms after value reached cost * this
+const TRAIL_DROP = 0.88; // ...and exits when value falls to peak * this
+const MAX_HOLD = 3000; // slots, time stop
 const STALL_SLOTS = 700; // no trades for this long and not in profit: leave
 const COOLDOWN = 2500; // slots before the same coin may be re-entered
 const MAX_ENTRIES_PER_COIN = 2;
@@ -196,7 +196,7 @@ function readSignal(c: Coin, slot: number, probe: boolean): Signal {
     if (buyVol < MIN_RATIO * sellVol) return no;
     if (byBuyer.size < MIN_BUYERS || buys < MIN_BUYS) return no;
     if (largestShare > MAX_BUYER_SHARE) return no;
-    if (nearHigh < MIN_NEAR_HIGH || runup > MAX_RUNUP) return no;
+    if (nearHigh < MIN_NEAR_HIGH || runup < MIN_RUNUP) return no;
     if (recentNet <= 0) return no; // flow must still be arriving, not just remembered
   }
   const score = net * Math.min(byBuyer.size, 24) * nearHigh;
