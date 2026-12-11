@@ -26,15 +26,15 @@ import { createInterface } from 'node:readline';
 const LAMPORTS = 1_000_000_000;
 
 // ---- tunables -------------------------------------------------------------
-const WINDOW = 400; // trailing slots of tape the entry signal reads
-const MIN_AGE = 500; // slots since CreateEvent before a main entry
-const MAX_AGE = 2800; // past this a coin is a survivor, not a sprint candidate
-const MIN_RQ_SOL = 5; // real SOL reserve floor (liquidity + order-cap headroom)
-const MAX_RQ_SOL = 45; // near-completion curves behaved badly; stay clear
-const MIN_BUY_VOL = 1.5; // SOL of buys inside the window
-const MIN_NET = 1.0; // SOL net inflow inside the window
-const MIN_RATIO = 6; // buy volume / sell volume inside the window
-const MIN_BUYERS = 14; // distinct buying wallets inside the window
+const WINDOW = 150; // trailing slots of tape the entry signal reads
+const MIN_AGE = 200; // slots since CreateEvent before a main entry
+const MAX_AGE = 6000; // past this a coin is a survivor, not a sprint candidate
+const MIN_RQ_SOL = 1.5; // real SOL reserve floor (liquidity + order-cap headroom)
+const MAX_RQ_SOL = 85; // near-completion curves behaved badly; stay clear
+const MIN_BUY_VOL = 0.8; // SOL of buys inside the window
+const MIN_NET = 0.5; // SOL net inflow inside the window
+const MIN_RATIO = 5; // buy volume / sell volume inside the window
+const MIN_BUYERS = 12; // distinct buying wallets inside the window
 const MIN_BUYS = 12; // buy trades inside the window
 const MAX_BUYER_SHARE = 0.38; // largest single buyer's share of buy volume
 const MIN_NEAR_HIGH = 0.9; // price now / window high
